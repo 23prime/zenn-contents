@@ -24,7 +24,7 @@ zizmor = "1.33.1"
 
 # Git
 lefthook = "2.3.3"
-betterleaks = "v1.10.1"
+betterleaks = "v2.0.2"
 
 # Spell Check
 cspell = "10"
@@ -94,7 +94,7 @@ alias = "sc"
 # Secrets
 [tasks.secret-check]
 description = "Check staged files for leaked secrets"
-run = "betterleaks git --pre-commit --redact --no-banner"
+run = "git diff --cached -U0 | betterleaks stdin --redact --no-banner"
 alias = "scc"
 
 [tasks.secret-check-all]
