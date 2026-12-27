@@ -94,7 +94,8 @@ alias = "sc"
 # Secrets
 [tasks.secret-check]
 description = "Check staged files for leaked secrets"
-run = "git diff --cached -U0 | betterleaks stdin --redact --no-banner"
+shell = "bash -euo pipefail -c"
+run = "git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact --no-banner"
 alias = "scc"
 
 [tasks.secret-check-all]
